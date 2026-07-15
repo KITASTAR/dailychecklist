@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外出前チェック</title>
+
+<style>
+body{
+    font-family: sans-serif;
+    background:#f5f5f5;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:400px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+}
+
+.item{
+    font-size:22px;
+    margin:20px 0;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    font-size:18px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>外出前チェック</h1>
+
+<div class="item">
+<label>
+<input type="checkbox" id="key">
+🔑 鍵の施錠
+</label>
+</div>
+
+<div class="item">
+<label>
+<input type="checkbox" id="window">
+🪟 窓の施錠
+</label>
+</div>
+
+<div class="item">
+<label>
+<input type="checkbox" id="light">
+💡 部屋の消灯
+</label>
+</div>
+
+<button onclick="resetCheck()">チェックをリセット</button>
+
+</div>
+
+<script>
+
+const ids = ["key","window","light"];
+
+// 保存された状態を読み込み
+ids.forEach(id=>{
+    const value = localStorage.getItem(id);
+    if(value==="true"){
+        document.getElementById(id).checked=true;
+    }
+
+    document.getElementById(id).addEventListener("change",function(){
+        localStorage.setItem(id,this.checked);
+    });
+});
+
+// リセット
+function resetCheck(){
+    ids.forEach(id=>{
+        document.getElementById(id).checked=false;
+        localStorage.setItem(id,false);
+    });
+}
+
+</script>
+
+</body>
+</html>
